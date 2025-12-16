@@ -1,0 +1,13 @@
+{
+  "Records": [
+    {
+      "body": "{\"id\": \"0bae4389-16c6-4ae4-b1c7-79dfb209f6a4\", \"__typename\": \"Post\", \"authorFamily\": \"Pagina Administrador\", \"authorName\": \"Administración IPN\", \"dates\": [\"Diciembre 10\"], \"description\": \"\", \"images\": [\"/tmp/descargas_admin/Diciembre 10-Baile de Salón - DDC.jpg\"], \"tags\": [], \"title\": \"Baile de Salón - DDC\", \"post_id\": null, \"post_url\": \"https://www.ipn.mx/avisos/avisos-del-administrador-3-elementos.html\"}"
+    },
+    {
+      "body": "{\"id\": \"868af1ce-78ee-47a9-afd8-30804ca9679a\", \"__typename\": \"Post\", \"authorFamily\": \"Facebook\", \"authorName\": \"UPIICSA\", \"dates\": [], \"description\": \"Debate de candidatas y candidatos para conformar la terna que servirá para designar a la persona titular de la Dirección de la UPIICSA...\", \"images\": [], \"tags\": [], \"title\": \"Debate de candidatas y candidatos para conformar l...\", \"post_id\": \"1123088476573066\", \"post_url\": \"https://www.facebook.com/upiicsa.ipn.oficial/posts/pfbid02NoTSrdr27TWd2F6A3pCfhAtg4oDZFMfE4UjXrRukf7rkXUJsiAQTMh1iVqymsEpCl\"}"
+    },
+    {
+      "body": "{\"id\": \"3d306567-bfbc-4eef-bbda-76c8e40c1aec\", \"__typename\": \"Post\", \"authorFamily\": \"Instagram\", \"authorName\": \"ipn_oficial\", \"createdAt\": \"2025-12-07T02:36:50.476Z\", \"dates\": [], \"description\": \"Ginefonías: mujeres haciendo ruido…\", \"images\": [\"/tmp/descargas_ig/ipn_oficial_DR5IUe0kU28.jpg\"], \"tags\": [], \"title\": \"💜🎸 Ginefonías: mujeres haciendo ruido… y haciend...\", \"post_id\": \"3781089954010058172_1648691581\", \"post_url\": \"https://www.instagram.com/p/DR5IUe0kU28/\"}"
+    }
+  ]
+}

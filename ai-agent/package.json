@@ -1,0 +1,16 @@
+{
+  "name": "scrapers-ipn",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "aws-sdk": "^2.1500.0",
+    "@google/generative-ai": "^0.21.0"
+  }
+}

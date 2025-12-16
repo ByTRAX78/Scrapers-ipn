@@ -1,0 +1,12 @@
+variable "project_name" {}
+variable "s3_bucket_name" {}
+variable "dynamodb_table_name" {}
+variable "sqs_queue_url" {}
+variable "sqs_queue_arn" {}
+variable "rapid_api_key" {}
+variable "gemini_api_key" {}
+variable "dynamodb_table_name_posttag" {}
+variable "dynamodb_table_name_user" {}
+variable "sns_platform_application_arn" {}
+variable "sns_topic_arn" {}
+variable "dynamodb_table_name_notification" {}

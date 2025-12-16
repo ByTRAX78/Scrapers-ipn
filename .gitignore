@@ -1,2 +1,14 @@
 node_modules
-pa
+resultados
+.env
+.serverless
+*.tfstate
+*.tfstate.backup
+.terraform.lock.hcl
+*.log
+.DS_Store
+Thumbs.db
+tests/ai-agent/mock_images/descargas_admin/
+tests/ai-agent/mock_images/descargas_ig/
+Terraform/.terraform/
+.terraform/

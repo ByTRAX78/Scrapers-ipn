@@ -1,0 +1,184 @@
+service: scrapers-ipn-monorepo
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: us-east-2
+  stage: ${opt:stage, 'dev'}
+  environment:
+    ENV: production
+
+plugins:
+  - serverless-iam-roles-per-function
+
+package:
+  individually: true
+  exclude:
+    - ./**
+    - terraform/**
+    - .git/**
+
+functions:
+  scraper:
+    handler: scrapers-maining/index.handler
+    timeout: 600
+    package:
+      include:
+        - scrapers-maining/**
+    environment:
+      S3_BUCKET_NAME: "${ssm:/scrapers-ipn/scraper/S3_BUCKET_NAME}"
+      SQS_QUEUE_URL: "${ssm:/scrapers-ipn/scraper/SQS_QUEUE_URL}"
+      API_KEY_RAPID: "${ssm:/scrapers-ipn/scraper/API_KEY_RAPID}"
+    events:
+      - schedule:
+          rate: rate(10 minutes)
+          enabled: false
+          input:
+            action: full_scan
+    iamRoleStatements:
+      - Effect: Allow
+        Action:
+          - sqs:SendMessage
+        Resource: "*"
+      - Effect: Allow
+        Action:
+          - s3:PutObject
+          - s3:GetObject
+        Resource: "arn:aws:s3:::${ssm:/scrapers-ipn/scraper/S3_BUCKET_NAME}/*"
+
+  agent:
+    handler: ai-agent/index.handler
+    timeout: 300
+    package:
+      include:
+        - ai-agent/**
+    environment:
+      DYNAMODB_TABLE_NAME: "${ssm:/scrapers-ipn/agent/DYNAMODB_TABLE_NAME}"
+      DYNAMODB_TABLE_NAME_POSTTAG: "${ssm:/scrapers-ipn/agent/DYNAMODB_TABLE_NAME_POSTTAG}"
+      S3_BUCKET_NAME: "${ssm:/scrapers-ipn/agent/S3_BUCKET_NAME}"
+      GEMINI_API_KEY: "${ssm:/scrapers-ipn/agent/GEMINI_API_KEY}"
+    events:
+      - sqs:
+          arn: "${ssm:/scrapers-ipn/agent/SQS_QUEUE_ARN}"
+          batchSize: 1
+    iamRoleStatements:
+      - Effect: Allow
+        Action:
+          - dynamodb:PutItem
+          - dynamodb:GetItem
+          - dynamodb:UpdateItem
+          - dynamodb:Scan
+          - dynamodb:Query
+        Resource: 
+          - "arn:aws:dynamodb:us-east-2:*:table/${ssm:/scrapers-ipn/agent/DYNAMODB_TABLE_NAME}"
+          - "arn:aws:dynamodb:us-east-2:*:table/${ssm:/scrapers-ipn/agent/DYNAMODB_TABLE_NAME}/index/*"
+      - Effect: Allow
+        Action:
+          - dynamodb:PutItem
+        Resource: "arn:aws:dynamodb:us-east-2:*:table/${ssm:/scrapers-ipn/agent/DYNAMODB_TABLE_NAME_POSTTAG}"
+      - Effect: Allow
+        Action:
+          - s3:GetObject
+        Resource: "arn:aws:s3:::${ssm:/scrapers-ipn/agent/S3_BUCKET_NAME}/*"
+
+  administrator:
+      handler: administrator/index.handler
+      package:
+        include:
+          - administrator/**
+      environment:
+        DYNAMODB_TABLE_NAME: "${ssm:/scrapers-ipn/administrator/DYNAMODB_TABLE_NAME}"
+        S3_BUCKET_NAME: "${ssm:/scrapers-ipn/administrator/S3_BUCKET_NAME}"
+      events:
+        - http:
+            path: admin
+            method: post
+            cors: true
+      iamRoleStatements:
+        - Effect: Allow
+          Action:
+            - dynamodb:GetItem
+            - dynamodb:UpdateItem
+            - dynamodb:DeleteItem
+          Resource: "arn:aws:dynamodb:us-east-2:*:table/${ssm:/scrapers-ipn/administrator/DYNAMODB_TABLE_NAME}"
+        - Effect: Allow
+          Action:
+            - s3:DeleteObject
+          Resource: "arn:aws:s3:::${ssm:/scrapers-ipn/administrator/S3_BUCKET_NAME}/*"
+
+  manageUserSubscription:
+      handler: manage-user-subscription/index.handler
+      package:
+        include:
+          - manage-user-subscription/**
+      environment:
+        PLATFORM_APP_ARN: "${ssm:/scrapers-ipn/notifications/PLATFORM_APP_ARN}"
+        TOPIC_ARN: "${ssm:/scrapers-ipn/notifications/TOPIC_ARN}"
+        USER_TABLE_NAME: "${ssm:/scrapers-ipn/notifications/USER_TABLE_NAME}"
+      events:
+        - stream:
+            type: dynamodb
+            arn: arn:aws:dynamodb:us-east-2:961852293418:table/User-73rupq2k45axtkntnx3izozsli-dev/stream/2025-12-08T06:01:03.293
+            batchSize: 1
+            startingPosition: LATEST
+      iamRoleStatements:
+        - Effect: Allow
+          Action:
+            - sns:CreatePlatformEndpoint
+            - sns:Subscribe
+            - sns:SetSubscriptionAttributes
+            - sns:GetEndpointAttributes
+            - sns:DeleteEndpoint
+          Resource:
+            - "${ssm:/scrapers-ipn/notifications/PLATFORM_APP_ARN}"
+            - "${ssm:/scrapers-ipn/notifications/TOPIC_ARN}"
+        - Effect: Allow
+          Action:
+            - dynamodb:UpdateItem
+            - dynamodb:GetRecords
+            - dynamodb:GetShardIterator
+            - dynamodb:DescribeStream
+            - dynamodb:ListStreams
+          Resource: 
+            - "arn:aws:dynamodb:us-east-2:961852293418:table/User-73rupq2k45axtkntnx3izozsli-dev"
+            - "arn:aws:dynamodb:us-east-2:961852293418:table/User-73rupq2k45axtkntnx3izozsli-dev/stream/*"
+
+  triggerNotification:
+      handler: notification-trigger/index.handler
+      timeout: 300 # 5 minutos
+      package:
+        include:
+          - notification-trigger/**
+      environment:
+        TOPIC_ARN: "${ssm:/scrapers-ipn/notifications/TOPIC_ARN}"
+        USER_TABLE_NAME: "${ssm:/scrapers-ipn/notifications/USER_TABLE_NAME}"
+        NOTIFICATIONS_TABLE_NAME: "${ssm:/scrapers-ipn/notifications/NOTIFICATION_TABLE_NAME}"
+      events:
+        - stream:
+            type: dynamodb
+            arn: arn:aws:dynamodb:us-east-2:961852293418:table/Post-73rupq2k45axtkntnx3izozsli-dev/stream/2025-12-08T05:05:46.595
+            batchSize: 1
+            startingPosition: LATEST
+      iamRoleStatements:
+        - Effect: Allow
+          Action:
+            - sns:Publish
+          Resource: "${ssm:/scrapers-ipn/notifications/TOPIC_ARN}"
+        - Effect: Allow
+          Action:
+            - dynamodb:GetRecords
+            - dynamodb:GetShardIterator
+            - dynamodb:DescribeStream
+            - dynamodb:ListStreams
+          Resource: arn:aws:dynamodb:us-east-2:961852293418:table/Post-73rupq2k45axtkntnx3izozsli-dev/stream/2025-12-08T05:05:46.595
+        - Effect: Allow
+          Action:
+            - dynamodb:Scan
+            - dynamodb:Query
+          Resource: "arn:aws:dynamodb:us-east-2:*:table/User-73rupq2k45axtkntnx3izozsli-dev"
+        - Effect: Allow
+          Action:
+            - dynamodb:BatchWriteItem
+            - dynamodb:PutItem
+          Resource: "arn:aws:dynamodb:us-east-2:*:table/Notifications-73rupq2k45axtkntnx3izozsli-dev"
