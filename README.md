@@ -1,9 +1,9 @@
-#🕷️ Scrapers IPN - Sistema de Monitoreo y Notificaciones Inteligentes
+# 🕷️ Scrapers IPN - Sistema de Monitoreo y Notificaciones Inteligentes
 Este proyecto es una solución **Serverless** integral diseñada para la extracción automatizada de datos (Web Scraping), procesamiento inteligente mediante IA (Google Gemini) y distribución de notificaciones a usuarios.
 
 El sistema monitorea fuentes de información (redes sociales como Facebook e Instagram), procesa el contenido para estructurarlo y notifica a los suscriptores sobre nuevas publicaciones relevantes relacionadas con la UPIICSA / IPN.
 
-##🚀 Arquitectura del SistemaEl proyecto opera como un **Monorepo** que integra infraestructura y lógica de negocio, desplegado 100% en AWS utilizando una arquitectura dirigida por eventos:
+## 🚀 Arquitectura del SistemaEl proyecto opera como un **Monorepo** que integra infraestructura y lógica de negocio, desplegado 100% en AWS utilizando una arquitectura dirigida por eventos:
 
 1. **Scraper Lambda (`scrapers-maining`)**: Se ejecuta programadamente para extraer datos de redes sociales. Guarda evidencias en **S3** y envía metadatos a **SQS**.
 2. **AI Agent (`ai-agent`)**: Triggered por SQS. Utiliza **Google Gemini Pro** para analizar, clasificar y limpiar la información extraída. Guarda los resultados estructurados en **DynamoDB**.
@@ -13,7 +13,7 @@ El sistema monitorea fuentes de información (redes sociales como Facebook e Ins
 
 ---
 
-##📋 Requisitos PreviosPara ejecutar y desplegar este proyecto necesitas tener instalado:
+## 📋 Requisitos PreviosPara ejecutar y desplegar este proyecto necesitas tener instalado:
 
 * **Node.js** (v20.x recomendado)
 * **Docker** (Para pruebas locales y empaquetado)
@@ -23,7 +23,7 @@ El sistema monitorea fuentes de información (redes sociales como Facebook e Ins
 
 ---
 
-##⚙️ Configuración del Entorno###1. Variables de EntornoCrea un archivo `.env` en la raíz del proyecto basado en las necesidades del script `deploy.sh`.
+## ⚙️ Configuración del Entorno###1. Variables de EntornoCrea un archivo `.env` en la raíz del proyecto basado en las necesidades del script `deploy.sh`.
 
 ```bash
 # Credenciales y Keys
@@ -35,7 +35,7 @@ AWS_PROFILE=tu_perfil_aws
 
 ```
 
-###2. Estructura del ProyectoEl repositorio está organizado como un monorepo:
+### 2. Estructura del ProyectoEl repositorio está organizado como un monorepo:
 
 * `Terraform/`: Definición de infraestructura (DynamoDB, S3, SSM, IAM).
 * `scrapers-maining/`: Lógica de extracción de datos.
@@ -46,7 +46,7 @@ AWS_PROFILE=tu_perfil_aws
 
 ---
 
-##🛠️ Ejecución Local (Docker)El proyecto incluye un `Makefile` maestro para facilitar las pruebas locales sin necesidad de desplegar en la nube.
+## 🛠️ Ejecución Local (Docker)El proyecto incluye un `Makefile` maestro para facilitar las pruebas locales sin necesidad de desplegar en la nube.
 
 1. **Construir la imagen base:**
 ```bash
@@ -96,7 +96,7 @@ make clean-all
 
 ---
 
-##☁️ Despliegue (CI/CD Manual)El despliegue está totalmente automatizado mediante el script `deploy.sh`. Este script maneja la creación de infraestructura con Terraform y el despliegue de funciones con Serverless Framework.
+## ☁️ Despliegue (CI/CD Manual)El despliegue está totalmente automatizado mediante el script `deploy.sh`. Este script maneja la creación de infraestructura con Terraform y el despliegue de funciones con Serverless Framework.
 
 **Pasos que realiza el script:**
 
@@ -115,7 +115,7 @@ make clean-all
 
 ---
 
-##📦 Tecnologías Utilizadas* **Lenguaje:** JavaScript (Node.js)
+## 📦 Tecnologías Utilizadas* **Lenguaje:** JavaScript (Node.js)
 * **Cloud (AWS):** Lambda, DynamoDB, S3, SQS, SNS, SSM Parameter Store.
 * **IaC:** Terraform & Serverless Framework.
 * **AI:** Google Gemini (Generative AI).
@@ -124,7 +124,7 @@ make clean-all
 
 ---
 
-##👥 Autores y Créditos**Desarrollado por:**
+## 👥 Autores y Créditos**Desarrollado por:**
 
 * González Mejía Christian
 * Herrera Barrón Yareli
