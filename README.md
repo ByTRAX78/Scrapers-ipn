@@ -129,7 +129,7 @@ make clean-all
 * González Mejía Christian
 * Herrera Barrón Yareli
 * Mañoso Angeles Jesus
-* Martínez Martínez Adrian
+* Martinez Martinez Adrian
 * Torres Alvarez Angel
 
 **Institución:** Unidad Profesional Interdisciplinaria de Ingeniería y Ciencias Sociales y Administrativas (UPIICSA) - Instituto Politécnico Nacional (IPN).
